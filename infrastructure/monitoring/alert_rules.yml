@@ -1,0 +1,35 @@
+groups:
+  - name: personashield_alerts
+    rules:
+      - alert: HighRiskPromptVolume
+        expr: rate(http_requests_total{endpoint="/api/v1/defense/analyze",status="blocked"}[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High volume of blocked adversarial prompts detected"
+          description: "More than 10 prompts/s being blocked — possible coordinated attack"
+
+      - alert: ClassifierLatencyHigh
+        expr: histogram_quantile(0.95, rate(classifier_inference_duration_seconds_bucket[5m])) > 2.0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Classifier p95 latency > 2s"
+
+      - alert: BackendDown
+        expr: up{job="personashield-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PersonaShield-X backend is down"
+
+      - alert: DatabaseConnectionsHigh
+        expr: pg_stat_database_numbackends{datname="personashield"} > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PostgreSQL connections approaching limit"

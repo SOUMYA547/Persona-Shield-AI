@@ -1,0 +1,29 @@
+[project]
+name = "personashield-x"
+version = "1.0.0"
+description = "Defensive AI security research platform for persona-attack analysis"
+requires-python = ">=3.13"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["ruff", "mypy", "ipykernel", "jupyterlab"]
+gpu = ["torch==2.5.1+cu124"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["backend/tests"]
+addopts = "--cov=backend --cov-report=term-missing --cov-fail-under=80"

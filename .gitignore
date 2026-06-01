@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Models (large files — use DVC)
+models/cache/
+models/deberta-*/
+*.bin
+*.safetensors
+*.onnx
+
+# Datasets (large — use DVC)
+datasets/raw/*.json
+datasets/processed/
+datasets/embeddings/
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Docker
+*.dockerignore
+
+# Logs
+*.log
+logs/
+
+# Reports
+reports/
+
+# OS
+.DS_Store
+Thumbs.db
